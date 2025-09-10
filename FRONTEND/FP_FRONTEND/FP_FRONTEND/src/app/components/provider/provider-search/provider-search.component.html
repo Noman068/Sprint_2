@@ -1,0 +1,102 @@
+<div class="provider-search-container">
+
+  <!-- Back button -->
+  <div class="back-button">
+    <button class="btn btn-primary" (click)="goBack()">
+      Back to Provider Management
+    </button>
+  </div>
+
+  <!-- Header -->
+  <div class="search-header">
+    <h2>Provider Search</h2>
+    <p>Search for providers by their full name</p>
+  </div>
+
+  <!-- Search Form -->
+  <div class="search-form">
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+      <div class="search-input-group">
+        <input 
+          type="text" 
+          formControlName="FullName"
+          placeholder="Enter provider's full name"
+          class="search-input"
+        >
+
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="isLoading || !searchForm.valid"
+        >
+          @if (isLoading) {
+            <span>Searching...</span>
+          } @else {
+            <span>Search</span>
+          }
+        </button>
+
+        @if (hasSearched) {
+          <button 
+            type="button" 
+            class="btn btn-secondary"
+            (click)="clearSearch()"
+          >
+            Clear
+          </button>
+        }
+      </div>
+    </form>
+  </div>
+
+  <!-- Error Message -->
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Results -->
+  @if (hasSearched) {
+    <div class="search-results">
+      <h3>Search Results</h3>
+
+      @if (searchResults.length === 0 && !isLoading) {
+        <div class="no-results">
+          <p>No providers found matching your search criteria.</p>
+        </div>
+      }
+
+      @if (searchResults.length > 0) {
+        <div class="results-grid">
+          @for (provider of searchResults; track provider.ProviderId) {
+            <div class="provider-card">
+              <div class="provider-header">
+                <h4>{{ provider.FirstName }} {{ provider.LastName }}</h4>
+                <span class="provider-id">ID: {{ provider.ProviderId }}</span>
+              </div>
+              
+              <div class="provider-details">
+                <div class="detail-item">
+                  <strong>Email:</strong> {{ provider.Email }}
+                </div>
+                <div class="detail-item">
+                  <strong>Phone:</strong> {{ provider.Phone }}
+                </div>
+                <div class="detail-item">
+                  <strong>Emergency Phone:</strong> {{ provider.EmergencyPhone }}
+                </div>
+                <div class="detail-item">
+                  <strong>Start Time:</strong> {{ provider.StartTime }}
+                </div>
+                <div class="detail-item">
+                  <strong>End Time:</strong> {{ provider.EndTime }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,95 @@
+<div class="patient-search-container">
+
+   <div class="back-button">
+    <button class="btn btn-primary" (click)="goBack()">
+      Back to Patient Management
+    </button>
+  </div>
+
+  <div class="search-header">
+    <h2>Patient Search</h2>
+    <p>Search for patients by their full name</p>
+  </div>
+
+  <div class="search-form">
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+      <div class="search-input-group">
+        <input 
+          type="text" 
+          formControlName="FullName"
+          placeholder="Enter patient's full name"
+          class="search-input"
+        >
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="isLoading || !searchForm.valid"
+        >
+          @if (isLoading) {
+            <span>Searching...</span>
+          } @else {
+            <span>Search</span>
+          }
+        </button>
+        @if (hasSearched) {
+          <button 
+            type="button" 
+            class="btn btn-secondary"
+            (click)="clearSearch()"
+          >
+            Clear
+          </button>
+        }
+      </div>
+    </form>
+  </div>
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (hasSearched) {
+    <div class="search-results">
+      <h3>Search Results</h3>
+      
+      @if (searchResults.length === 0 && !isLoading) {
+        <div class="no-results">
+          <p>No patients found matching your search criteria.</p>
+        </div>
+      }
+
+      @if (searchResults.length > 0) {
+        <div class="results-grid">
+          @for (patient of searchResults; track patient.PatientId) {
+            <div class="patient-card">
+              <div class="patient-header">
+                <h4>{{ patient.Firstname }} {{ patient.Lastname }}</h4>
+                <span class="patient-id">ID: {{ patient.PatientId }}</span>
+              </div>
+              
+              <div class="patient-details">
+                <div class="detail-item">
+                  <strong>Gender:</strong> {{ patient.Gender }}
+                </div>
+                <div class="detail-item">
+                  <strong>Email:</strong> {{ patient.Email }}
+                </div>
+                <div class="detail-item">
+                  <strong>Phone:</strong> {{ patient.PhoneNo }}
+                </div>
+                <div class="detail-item">
+                  <strong>Emergency Phone:</strong> {{ patient.EmergencyPhone }}
+                </div>
+                <div class="detail-item">
+                  <strong>Address:</strong> {{ patient.UserAddress }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,151 @@
+<div class="provider-management-container">
+  <div class="header">
+    <h2>Provider Management</h2>
+    <button class="btn btn-primary" (click)="showCreateProviderForm()">Add New Provider</button>
+  </div>
+
+  <div class="messages">
+    @if (errorMessage) { <div class="error-message">{{ errorMessage }}</div> }
+    @if (successMessage) { <div class="success-message">{{ successMessage }}</div> }
+  </div>
+
+    <!-- Create Provider Form -->
+  @if (showCreateForm) {
+    <div class="form-modal">
+      <div class="form-card">
+        <h3>Create New Provider</h3>
+        <form [formGroup]="createForm" (ngSubmit)="onCreateSubmit()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="create-firstname">First Name:</label>
+              <input id="create-firstname" type="text" formControlName="FirstName" appAlphabetsOnly class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="create-lastname">Last Name:</label>
+              <input id="create-lastname" type="text" formControlName="LastName" appAlphabetsOnly class="form-control">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="create-email">Email:</label>
+              <input id="create-email" type="email" formControlName="Email" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="create-phone">Phone:</label>
+              <input id="create-phone" type="tel" formControlName="Phone" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="create-emergency">Emergency Phone:</label>
+              <input id="create-emergency" type="tel" formControlName="EmergencyPhone" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="create-start">Start Time:</label>
+              <input id="create-start" type="time" formControlName="StartTime" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="create-end">End Time:</label>
+              <input id="create-end" type="time" formControlName="EndTime" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="create-breakstart">Break Start:</label>
+              <input id="create-breakstart" type="time" formControlName="BreakStart" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="create-breakend">Break End:</label>
+              <input id="create-breakend" type="time" formControlName="BreakEnd" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="isLoading || !createForm.valid">
+              @if (isLoading) { Creating... } @else { Create Provider }
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="cancelCreate()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Edit Form -->
+  <!-- Edit Form -->
+@if (showEditForm) {
+  <div class="form-modal">
+    <div class="form-card">
+      <h3>Edit Provider</h3>
+      <form [formGroup]="editForm" (ngSubmit)="onEditSubmit()">
+
+        <input type="hidden" formControlName="ProviderId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-firstname">First Name:</label>
+            <input id="edit-firstname" type="text" formControlName="FirstName" appAlphabetsOnly class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="edit-lastname">Last Name:</label>
+            <input id="edit-lastname" type="text" formControlName="LastName" appAlphabetsOnly class="form-control">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-email">Email:</label>
+            <input id="edit-email" type="email" formControlName="Email" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="edit-phone">Phone:</label>
+            <input id="edit-phone" type="tel" formControlName="Phone" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-emergency">Emergency Phone:</label>
+            <input id="edit-emergency" type="tel" formControlName="EmergencyPhone" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-start">Start Time:</label>
+            <input id="edit-start" type="time" formControlName="StartTime" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="edit-end">End Time:</label>
+            <input id="edit-end" type="time" formControlName="EndTime" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-breakstart">Break Start:</label>
+            <input id="edit-breakstart" type="time" formControlName="BreakStart" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="edit-breakend">Break End:</label>
+            <input id="edit-breakend" type="time" formControlName="BreakEnd" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading || !editForm.valid">
+            @if (isLoading) { Updating... } @else { Update Provider }
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
